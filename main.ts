@@ -31,6 +31,15 @@ function verify(text: string): string[] {
   if (!/vacuum|vet|mailman|bath|cheese|walk|snack|smell|bark/i.test(text)) {
     problems.push("review must be about an everyday dog subject");
   }
+  if (/  /.test(text) || text !== text.trim()) {
+    problems.push("review has stray spacing");
+  }
+  if (Buffer.from(text, "utf8").toString("utf8") !== text) {
+    problems.push("review is not valid UTF-8 text");
+  }
+  if (!text.trimEnd().endsWith(".")) {
+    problems.push("review must end with a full stop");
+  }
   return problems;
 }
 
